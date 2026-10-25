@@ -1,5 +1,22 @@
 # Case Studies — build pipeline handoff
 
+> **Status (Oct 2026): the published pages are no longer encrypted.**
+>
+> `case-studies/*.html` are now **plain HTML**, decrypted from the last
+> StatiCrypt build and then **hand-edited to generalise commercially sensitive
+> figures**: absolute revenue, raw visitor/order/subscription counts, baseline
+> CVR/AOV/RPV values, traffic-mix shares and internal churn stats were replaced
+> with relative changes or magnitudes ("five-figure", "~80k visitors").
+> Relative lifts, confidence levels, public prices and experiment IDs are as
+> measured. The robots/googlebot noindex and no-referrer meta are kept in each
+> page's `<head>`.
+>
+> **Do not run `build_site.py` and copy its output over these pages.** The
+> markdown sources in `content/` and `src/` still hold the raw figures, and the
+> pipeline would re-encrypt them, undoing both changes. Until the sources are
+> generalised to match, edit the published HTML directly. Everything below
+> describes the original encrypted pipeline and is kept for reference.
+
 Everything in this `_build/` directory is the publishing pipeline for
 `www.isriel.com/case-studies/`. GitHub Pages runs Jekyll on this repo, so this
 underscore-prefixed directory is **not served** on the web — it exists in the

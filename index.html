@@ -109,6 +109,13 @@ h1{
   width:clamp(10px,2vw,16px); height:clamp(10px,2vw,16px);
   border-radius:50%; background:var(--earth); opacity:.85; margin-bottom:7px}
 
+.more{margin:clamp(40px,7vw,64px) 0 0; font-size:clamp(15px,2.2vw,17px); letter-spacing:.2em;
+  text-transform:uppercase}
+.more a{color:var(--earth); text-decoration:none; padding-bottom:4px;
+  border-bottom:1px solid rgba(156,63,38,.35); transition:border-color .2s}
+.more a:hover,.more a:focus-visible{border-bottom-color:var(--earth)}
+.more a:focus-visible{outline:2px solid rgba(156,63,38,.5); outline-offset:6px}
+
 @media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important} }
 </style>
 </head>
@@ -124,6 +131,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <p class="rail" aria-label="Three syllables">
     <b>is</b><i aria-hidden="true">·</i><b>ree</b><i aria-hidden="true">·</i><b>el</b>
   </p>
+
+  <p class="more"><a href="case-studies/">Case studies</a></p>
 </main>
 </body>
 </html>
