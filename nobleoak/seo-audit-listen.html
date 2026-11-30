@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NobleOak SEO audit: listening version</title>
+<style>body{max-width:42em;margin:2em auto;padding:0 1em;font:18px/1.6 Georgia,serif;color:#111;background:#fff}h1{line-height:1.2}</style>
+</head>
+<body>
+<main>
+<article>
+<h1>NobleOak SEO audit, with talking points</h1>
+<p>This is the listening version of my initial SEO audit of nobleoak.com.au, done on 30 November 2026. It was a read-only crawl of all 306 URLs in the sitemap. Each finding is followed by a talking point I can use in the interview.</p>
+
+<h2>The headline</h2>
+<p>NobleOak has a solid technical base. Authorship, entity data and content sprawl are what undercut trust, and trust matters most in a "your money or your life" category like life insurance.</p>
+<p>Canonical tags, robots rules and titles on the money pages are in good shape. The biggest gaps are three. First, trust signals: 76 articles are credited to a junk author name. Second, schema that is broken or conflicting. Third, about 30 award and press posts that dilute the Insights hub.</p>
+<p>The key numbers: 306 sitemap URLs, all returning a 200 status. 76 posts credited to the author "iUwfzXpxin". 12 FAQ hub pages with no FAQ schema. 85 scripts on the homepage, from 16 third-party hosts.</p>
+
+<h2>Major flaws</h2>
+
+<h3>1. A junk author on 76 articles</h3>
+<p>76 of 196 posts carry an author tag and Person schema for "iUwfzXpxin", which looks like a spam WordPress user. Another 110 pages have no author at all. In life insurance, Google and AI engines lean heavily on named, credentialed authors.</p>
+<p>The fix: reassign these posts to real authors or an editorial team byline. Add a "reviewed by" line from an adviser or underwriter. Build author pages with credentials, linked through schema.</p>
+<p>Talking point: "Lead with the trust fix. Named experts and reviewers are what Google's guidance and AI citation both reward. It's low effort and high trust, and it lifts SEO, AEO and GEO at once."</p>
+
+<h3>2. Broken schema on a top money page</h3>
+<p>The structured data fails to parse on the income protection page and on the unclaimed life insurance article. Search engines and AI parsers drop a broken block entirely.</p>
+<p>The fix: validate in Google's Rich Results Test, fix the syntax, and add a schema check to release testing.</p>
+<p>Talking point: "Measurement before migration. The new application platform is the moment to put schema, canonical and tagging checks into the release checklist, so a broken block on a money page never ships."</p>
+
+<h3>3. Three conflicting Organization entities</h3>
+<p>The homepage describes the company three ways: Yoast's "Noble Oak", a manual "Noble Oak Life Insurance", and an insurance agency entity, "NobleOak Life Limited", each with a different address format. It also claims a self-serving review rating of 4.6 from 73 reviews. Google won't show stars for that, and the count looks stale next to Feefo.</p>
+<p>The fix: one linked company entity, named NobleOak, with the legal name, ABN, licence, logo and links to Feefo, the ASX, LinkedIn and Wikidata. Remove or update the manual blocks.</p>
+<p>Talking point: "AI engines need to know exactly who NobleOak is. Today the site tells them three different things."</p>
+
+<h3>4. FAQ hubs are not marked up</h3>
+<p>There are 12 dedicated FAQ pages. Income protection has about 50 questions, trauma about 47, existing customers about 40 and TPD about 35. None has FAQ schema, while 35 blog posts do. The richest question-and-answer content is invisible to structured parsers.</p>
+<p>The fix: add FAQ schema to the hubs. Google now limits FAQ rich results for insurers, but the markup still helps AI engines extract answers.</p>
+<p>Talking point: "The content work is done. It just isn't machine-readable."</p>
+
+<h3>5. Insights hub dilution and cannibalisation</h3>
+<p>There are about 29 award and press posts, and near-duplicates such as "seven big myths", "nine big myths" and "seven myths debunked". There are also off-topic lifestyle posts going back to 2015, such as pregnancy food myths and the solstice.</p>
+<p>The fix: a content inventory using Search Console clicks. Merge and redirect the duplicates, roll the award posts into one awards page, and prune posts with no value.</p>
+<p>Talking point: "Prune to grow. I'd size a merge and prune plan by clicks and leads, not page count. That's the job description's 'size opportunities by value and effort'."</p>
+
+<h3>6. Heavy third-party script load</h3>
+<p>The homepage loads 85 scripts and about 250 requests, roughly 3.7 megabytes, from 16 third-party hosts. Two A/B testing tools run side by side, VWO and Convert, alongside Clarity, Crisp chat, Facebook, LinkedIn, Ahrefs, a WordPress analytics plugin and an OpenAI pixel.</p>
+<p>The fix: a tag audit in Google Tag Manager. Retire VWO if Convert is the standard, consolidate analytics, and delay chat until the visitor interacts. Then re-measure Core Web Vitals.</p>
+<p>Talking point: "One testing tool, lighter tags. Two testing tools at once means cost, a slower site and attribution noise. A tag audit with consent mode checks is a 30-day win, and it also covers the health-data privacy point in the job description."</p>
+
+<h2>Quick wins, days not sprints</h2>
+<p>First, the homepage's social title is just "Home", and 109 pages, including the homepage, have no social image. Set a proper title and a default branded image.</p>
+<p>Second, two thank-you pages, after a complaint and after a fraud report, can be indexed and are in the sitemap. Set them to noindex and take them out. That also keeps organic landings out of conversion data.</p>
+<p>Third, the sitemap lists five redirected URLs, an empty campaign sitemap, and a 2021 update page. Clean them out in Yoast.</p>
+<p>Fourth, the site is set to US English for an Australia-only insurer. Switch WordPress to English, Australia.</p>
+<p>Fifth, 30 titles run over 65 characters, some up to 120. 23 descriptions run over 160 characters, 4 are missing, and 6 investor pages have thin descriptions. Bulk-edit them in Yoast.</p>
+<p>Sixth, several URLs have typos or duplicate suffixes, such as "sstroke symptoms" and "wiith pre-existing". Correct them with redirects.</p>
+<p>Seventh, the homepage heading structure has an empty heading, cookie notice headings, and blog teasers ranked above product messaging. Fix the outline.</p>
+<p>Eighth, the company's social profile links still point to an old Twitter account, with no Instagram, TikTok, Feefo or ASX profile. Update them in the single company entity.</p>
+
+<h2>What's working</h2>
+<p>Every sitemap URL returns a 200 status with a sensible canonical, and robots.txt is clean. Money-page titles are tight and benefit-led, for example "Income Protection Insurance Australia, up to 70% of income". 304 of 306 pages have exactly one H1. Breadcrumb schema is on every page, and articles carry Article and Person schema.</p>
+<p>Consolidation has already started: four old Insights posts now redirect to life insurance guides, and 122 posts were updated in 2026. The measurement stack is in place: Tag Manager, Clarity, Convert, Ahrefs and OneTrust consent.</p>
+<p>Talking point: "There's a good base here. My job would be to turn it into a programme the SEO partner is held to."</p>
+
+<h2>Talking point on agencies</h2>
+<p>"Every item in this audit can be checked automatically. I'd put them into a monthly scorecard that the SEO partner is accountable for."</p>
+
+<h2>Caveats to mention if asked</h2>
+<p>After about 310 requests, the site's Akamai firewall began blocking every request, so I couldn't test 404 handling or redirect rules. It's worth confirming the bot rules don't also block Googlebot, Bingbot or the AI crawlers. Page-speed timings from the crawl weren't reliable, so I haven't reported them. And I had no Search Console, GA4 or Ahrefs data, so impact is estimated from best practice, not traffic.</p>
+</article>
+</main>
+</body>
+</html>

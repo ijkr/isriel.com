@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NobleOak AI Search Audit</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Spectral:wght@500;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: clinical audit, calm, evidence first
+   IDEA: a journal article with margin notes; the lead figure is the FAQ coverage gap
+   PICTURE: paired bars per FAQ page, visible questions vs questions in schema
+   COLOUR and TYPE: white, ink, ultramarine accent, cool grey; Spectral + Inter
+   LAYOUT: one reading column, wide figure, findings as numbered sections with evidence/fix */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0e18);--ink:light-dark(#14110f,#e9e8f2);--mute:light-dark(#5d6170,#a3a6b8);--line:light-dark(#e3e5ec,#262839);--blue:light-dark(#1d2bd8,#8c96ff);--soft:light-dark(#eef0fb,#171a33);--red:light-dark(#b4232c,#ff8a90);--amb:light-dark(#9a5b00,#f2b866);--grn:light-dark(#11734b,#6fd6a6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:Spectral,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .4em}
+h1{font-size:clamp(32px,5vw,48px)}h2{font-size:28px;margin-top:1.6em}h3{font-size:21px;font-weight:500}
+p{max-width:68ch}.mute{color:var(--mute);font-size:14px}
+.lede{font-size:18px}
+nav.scroll{display:flex;gap:18px;overflow-x:auto;padding:12px 0;border-block:1px solid var(--line);margin:24px 0;font-size:14px}
+nav a{color:var(--blue);text-decoration:none;white-space:nowrap}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);z-index:2}}
+html{scroll-padding-top:72px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:24px 0}
+.kpi{background:var(--soft);padding:16px;border-radius:6px}
+.kpi b{display:block;font:600 clamp(28px,4vw,36px)/1 Spectral,serif;color:var(--blue)}
+.kpi span{font-size:14px;color:var(--mute)}
+.fig{background:var(--soft);border-radius:8px;padding:20px}
+.row{display:grid;grid-template-columns:minmax(0,15em) minmax(0,1fr) 5.5em;gap:10px;align-items:center;padding:5px 0;font-size:14px}
+.bars{display:grid;gap:3px}.bar{height:9px;border-radius:2px}
+.v{background:var(--mute);opacity:.45}.s{background:var(--blue)}
+.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.legend{display:flex;gap:18px;font-size:13px;color:var(--mute);margin-top:10px;flex-wrap:wrap}
+.legend i{display:inline-block;width:12px;height:9px;margin-right:6px;border-radius:2px;vertical-align:middle}
+@media(max-width:600px){.row{grid-template-columns:minmax(0,1fr) 4.5em}.row .bars{grid-column:1/-1;order:3}}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:12px 0}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:2px 8px;border-radius:99px;white-space:nowrap}
+.crit{background:color-mix(in srgb,var(--red) 14%,transparent);color:var(--red)}
+.high{background:color-mix(in srgb,var(--amb) 16%,transparent);color:var(--amb)}
+.qw{background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue)}
+.ok{background:color-mix(in srgb,var(--grn) 14%,transparent);color:var(--grn)}
+.f{border-top:1px solid var(--line);padding:18px 0}
+.f dl{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:4px 12px;margin:8px 0 0;font-size:15px}
+.f dt{color:var(--mute);font-size:13px;padding-top:2px}.f dd{margin:0}
+code{font-size:13px;background:var(--soft);padding:1px 5px;border-radius:3px;overflow-wrap:anywhere}
+ul{padding-left:1.2em}li{margin:4px 0}
+.say{border-left:3px solid var(--blue);padding:4px 0 4px 16px;margin:12px 0;font-family:Spectral,serif;font-size:19px}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.bar{transition:width .6s ease}}
+</style><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<header class="band"><div class="wrap">
+<p class="mute">AEO / GEO audit · nobleoak.com.au · 30 Nov 2026 · read-only, initial pass</p>
+<h1>About 290 FAQ answers are on the page, but only about 5 are marked up for AI engines</h1>
+<p class="lede">NobleOak has done the groundwork (an <code>llms.txt</code>, open crawling, fresh titles and descriptions from 18–19 Nov). The gap is machine-readable meaning: FAQ schema is missing or empty, the brand shows up as three different entities, and a third of sampled articles credit a random username.</p>
+<div class="kpis">
+<div class="kpi"><b>14 of 16</b><span>FAQ-style pages with no valid FAQ schema</span></div>
+<div class="kpi"><b>4</b><span>FAQPage blocks with zero questions inside</span></div>
+<div class="kpi"><b>3 names</b><span>for one company across Organization nodes</span></div>
+<div class="kpi"><b>5 of 15</b><span>sampled articles authored by “iUwfzXpxin”</span></div>
+</div>
+<nav class="scroll"><a href="#faq">FAQ coverage</a><a href="#score">Scorecard</a><a href="#findings">Findings</a><a href="#strengths">Strengths</a><a href="#plan">30/60/90</a><a href="#interview">Interview lines</a><a href="#method">Method</a></nav>
+</div></header>
+
+<section class="band" id="faq" style="padding-top:0"><div class="wrap">
+<h2>FAQ coverage: visible questions vs questions in schema</h2>
+<div class="fig" id="faqfig"></div>
+<div class="legend"><span><i class="v"></i>Questions visible on page (approx.)</span><span><i class="s"></i>Questions in FAQPage schema</span></div>
+<p class="mute">Visible counts are a heuristic: headings and accordion buttons ending in “?”. The FAQ hub (<code>/tools-guides/faqs/</code>) has 254 words and no answers at all, yet <code>llms.txt</code> lists it first under “Priority Pages for AI Citation”.</p>
+</div></section>
+
+<section class="band" id="score" style="padding-top:0"><div class="wrap">
+<h2>Scorecard</h2>
+<table class="stack"><thead><tr><th>Area</th><th>Status</th><th>What I saw</th></tr></thead><tbody id="scorebody"></tbody></table>
+</div></section>
+
+<section class="band" id="findings" style="padding-top:0"><div class="wrap">
+<h2>Findings, by priority</h2>
+<div id="flist"></div>
+</div></section>
+
+<section class="band" id="strengths" style="padding-top:0"><div class="wrap">
+<h2>What's already good</h2>
+<ul>
+<li><b>llms.txt exists</b> and is well structured: summary, key facts, priority pages, products, trust pages. Most Australian insurers don't have one.</li>
+<li><b>AI crawlers aren't blocked</b> in robots.txt (only <code>/wp-admin/</code>). Snippet limits are off (<code>max-snippet:-1</code>).</li>
+<li><b>Yoast schema graph</b> is in place: WebSite, WebPage, BreadcrumbList on every page, Article on posts.</li>
+<li><b>Active optimisation</b>: titles and descriptions were rewritten across core pages on 18–19 Nov 2026 and lead with concrete facts (cover to $25m, 70% of income).</li>
+<li><b>Deep FAQ content already exists</b> (TPD, trauma, income protection, underwriting). The content work is done; it just isn't marked up.</li>
+</ul>
+</div></section>
+
+<section class="band" id="plan" style="padding-top:0"><div class="wrap">
+<h2>A 30/60/90 for AI search</h2>
+<table class="stack"><thead><tr><th>When</th><th>Do</th><th>Measure</th></tr></thead><tbody>
+<tr><td>Days 1–30</td><td>Baseline: fixed prompt set (≈50 prompts like “best direct life insurer Australia”, “is income protection tax deductible”) across ChatGPT, Perplexity, Gemini, Copilot, AI Overviews. GA4 channel group for AI referrers. Ship quick wins: en-AU, remove empty FAQPage nodes, fix author leak, reconcile llms.txt facts.</td><td>Citation share, AI referral sessions and quote starts</td></tr>
+<tr><td>Days 31–60</td><td>One Organization entity with <code>@id</code>, ticker, ABN and sameAs. FAQPage on all 14 FAQ pages, generated from the accordion source so it can't drift. Rebuild the FAQ hub as answered top questions.</td><td>Search Console enhancements clean; schema validation 100%</td></tr>
+<tr><td>Days 61–90</td><td>FinancialProduct markup for the six products. Named, credentialed authors and reviewers on advice content. Prune or merge thin 2016–2019 posts. Push the Pulse Report data as quotable stats.</td><td>Citation share vs baseline, brand mentions in AI answers, assisted conversions</td></tr>
+</tbody></table>
+</div></section>
+
+<section class="band" id="interview" style="padding-top:0"><div class="wrap">
+<h2>Lines to use in the interview</h2>
+<p class="say">“You've already written the answers. Around 290 FAQ answers are live, but only about 5 are in schema, so AI engines have to guess what they are.”</p>
+<p class="say">“Your llms.txt is ahead of the market, but it says 98.2% claims accepted for FY24 in one line and ‘last financial year’ in another. AI engines repeat whatever we give them, so facts need one owner and a date.”</p>
+<p class="say">“For a YMYL brand, author trust matters. Older articles are credited to a system username whose profile links to an internal hosting address. That's a fast, cheap fix.”</p>
+<p class="mute">Note: Google limited FAQ rich results to government and health sites in 2023, so the case for FAQ schema here is AI and answer engines (Bing/Copilot, ChatGPT search, Perplexity) and entity clarity, not SERP stars.</p>
+</div></section>
+
+<section class="band" id="method" style="padding-top:0"><div class="wrap">
+<h2>Method and limits</h2>
+<p>Read-only. Pulled robots.txt, llms.txt, all sitemaps (107 pages, 199 posts), parsed JSON-LD on 32 core pages and FAQ pages, and sampled 15 posts across the post sitemap for author data. Not checked: CDN/WAF rules for AI bots, rendered (JS) content, live AI answer share. Rerunnable agent: <code>agents/aeo-geo-auditor.md</code> in the project files.</p>
+</div></section>
+
+<script>
+{
+const faq=[
+["Income protection FAQs",50,0],["Trauma FAQs",47,0],["Life insurance FAQs",42,0,"FAQPage present but empty"],["Existing customer FAQs",40,0],["TPD FAQs",35,0],["Applications & underwriting FAQs",28,0],["Re-pricing FAQs",16,0],["Business expenses FAQs",6,0,"FAQPage present but empty"],["Making a claim FAQs",6,0],["Payments & security FAQs",6,0],["SMSF FAQs",4,0],["Living with HIV FAQs",4,0],["Fully underwritten (article)",3,2],["How much life insurance do I need",1,3,"Plus a second, empty FAQPage"],["How much does it cost",2,0,"FAQPage present but empty"],["FAQ hub",0,0,"Links only, no answers"]];
+const max=50,esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
+document.getElementById('faqfig').innerHTML=faq.map(([n,v,s,note])=>`<div class="row"><div>${esc(n)}${note?`<div class="mute" style="font-size:13px">${esc(note)}</div>`:''}</div><div class="bars"><div class="bar v" style="width:${v/max*100}%"></div><div class="bar s" style="width:${Math.max(s/max*100,s?2:0)}%"></div></div><div class="num">${v} / ${s}</div></div>`).join('');
+const T={crit:"Critical",high:"High",qw:"Quick win",ok:"Good"};
+const score=[["AI crawler access","ok","robots.txt allows all; CDN/WAF not verified"],["llms.txt","high","Present and structured; facts inconsistent with site"],["FAQ schema","crit","~5 of ~290 visible questions marked up; 4 empty FAQPage nodes"],["Organization entity","crit","3 names, no ticker, ABN or Wikidata; duplicate nodes"],["Authorship / E-E-A-T","crit","Junk username on old posts; internal host in sameAs; no reviewers"],["Product schema","high","No FinancialProduct/Service on the six product pages"],["Reviews markup","high","Self-serving AggregateRating on Organization-type node"],["Locale","qw","html lang and inLanguage are en-US"],["Freshness","high","2016–2019 posts bulk re-dated to Nov 2026"]];
+document.getElementById('scorebody').innerHTML=score.map(([a,c,w])=>`<tr><td>${esc(a)}</td><td><span class="tag ${c}">${T[c]}</span></td><td>${esc(w)}</td></tr>`).join('');
+const F=[
+["crit","FAQ answers aren't machine-readable","14 of 16 FAQ-style pages have no valid FAQPage schema (income protection ~50 Qs, trauma ~47, TPD ~35, existing customers ~40). Life FAQs, business expenses FAQs and the cost page declare <code>FAQPage</code> with an empty <code>mainEntity</code>, which is invalid.","Generate FAQPage JSON-LD from the same accordion source that renders the page, so schema and text never drift. Remove empty FAQPage types now.","1–2 days dev"],
+["crit","One company, three entities","Yoast node <code>#organization</code> is named “Noble Oak” with no sameAs. A second Organization “Noble Oak Life Insurance” has no @id, uses addressCountry “Australia” and an old Twitter URL. A third node is InsuranceAgency “NobleOak Life Limited”.","Single Organization (or Corporation) with one @id: name “NobleOak”, legalName “NobleOak Life Limited”, tickerSymbol “ASX:NOL”, ABN identifier, foundingDate 1877, sameAs to ASX, LinkedIn, Wikidata, Canstar, Feefo. Reference it everywhere.","Half a day"],
+["crit","Author trust on YMYL content","5 of 15 sampled posts credit “iUwfzXpxin”. That Person's <code>sameAs</code> points to a <code>*.elasticbeanstalk.com</code> production host, which leaks infrastructure and points crawlers at a non-canonical origin. No <code>reviewedBy</code> or credentials on advice content.","Reassign to real authors or “NobleOak Editorial”, delete the bad sameAs, add Person pages with jobTitle and credentials, and “Reviewed by” an underwriter or claims lead on product guides.","1 day"],
+["high","llms.txt facts disagree","Claims stat is “last financial year … as of March 2026” in one line and “(FY24)” in another. “Seven years running (2019–2025)” vs homepage title “Canstar Outstanding Value 2016–26” and ANZIIF 2026 on the awards page.","One dated facts list owned by marketing, used for llms.txt, About, and Organization schema. Review quarterly.","2 hours"],
+["high","Products have no product schema","Life, TPD, trauma, income protection, SMSF and business expenses pages carry only WebPage/Organization. Key quotable facts (cover to $25m, TPD to $5m, trauma to $2m, up to 70% of income) live only in text.","Add FinancialProduct per product with provider @id, areaServed AU, amount limits and a link to the PDS and TMD.","1 day"],
+["high","Self-serving review stars","InsuranceAgency node with AggregateRating 4.6 / 73 ratings on home, life, TPD, trauma, awards and testimonials pages. Google doesn't show self-serving review stars for Organization/LocalBusiness and the count can go stale.","Keep the Feefo rating in visible text fed from Feefo's API; drop AggregateRating from the org node or keep it only if it is live-synced.","2 hours"],
+["high","Old posts re-dated","Posts from 2016–2019 show dateModified 14 Oct or 19 Nov 2026. Bulk re-dating without content change can be discounted. Many of 199 posts are off-topic (solstice, druids, newborn essentials).","Only bump dateModified on real edits. Audit posts: update, merge into guides, or noindex.","Ongoing"],
+["qw","Wrong locale","<code>&lt;html lang=\"en-US\"&gt;</code> and schema <code>inLanguage: en-US</code> on an Australian-only insurer.","Set WordPress site language to English (Australia).","Minutes"],
+["qw","FAQ hub is a link list","<code>/tools-guides/faqs/</code> is 254 words with no answers, yet llms.txt names it the top page for AI citation.","Answer the top 15–20 questions in 40–60 words each on the hub, each linking to its deep FAQ. Mark up with FAQPage.","1 day content"]];
+document.getElementById('flist').innerHTML=F.map(([c,t,e,fx,ef],i)=>`<div class="f"><h3><span class="tag ${c}">${T[c]}</span> ${i+1}. ${t}</h3><dl><dt>Evidence</dt><dd>${e}</dd><dt>Fix</dt><dd>${fx}</dd><dt>Effort</dt><dd>${ef}</dd></dl></div>`).join('');
+}
+</script>
+</body>
+</html>

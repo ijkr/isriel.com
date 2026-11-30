@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NobleOak AI search audit: listening version</title>
+<style>body{max-width:42em;margin:2em auto;padding:0 1em;font:18px/1.6 Georgia,serif;color:#111;background:#fff}h1{line-height:1.2}</style>
+</head>
+<body>
+<main>
+<article>
+<h1>NobleOak AI search audit, with talking points</h1>
+<p>This is the listening version of my initial answer engine and generative engine audit, often called AEO and GEO, of nobleoak.com.au, done on 30 November 2026. It was read-only. I pulled robots.txt, llms.txt and every sitemap, parsed the structured data on 32 core and FAQ pages, and sampled 15 articles for author data. Each finding is followed by a talking point.</p>
+
+<h2>The headline</h2>
+<p>About 290 FAQ answers are on the site, but only about 5 are marked up for AI engines.</p>
+<p>NobleOak has done the groundwork. It has an llms.txt file, crawling is open, and titles and descriptions were refreshed on 18 and 19 November. The gap is machine-readable meaning. FAQ schema is missing or empty, the brand appears as three different entities, and a third of sampled articles credit a random username.</p>
+<p>The key numbers: 14 of 16 FAQ-style pages have no valid FAQ schema. 4 FAQ schema blocks contain zero questions. The company has 3 different names across its Organization entries. And 5 of 15 sampled articles are authored by "iUwfzXpxin".</p>
+
+<h2>FAQ coverage</h2>
+<p>Income protection FAQs show about 50 questions, with none in schema. Trauma FAQs, about 47, none. Life insurance FAQs, about 42, with a schema block that is present but empty. Existing customer FAQs, about 40, none. TPD FAQs, about 35, none. Applications and underwriting, about 28, none. Smaller pages on re-pricing, business expenses, claims, payments, SMSF and living with HIV have between 4 and 16 questions each, and none of those are marked up either.</p>
+<p>The main FAQ hub page has 254 words and no answers at all, yet llms.txt lists it first among the priority pages for AI citation.</p>
+
+<h2>Findings, by priority</h2>
+
+<h3>1. Critical: FAQ answers aren't machine-readable</h3>
+<p>14 of 16 FAQ-style pages have no valid FAQ schema. The life FAQs, the business expenses FAQs and the cost page declare FAQ schema with nothing inside it, which is invalid.</p>
+<p>The fix: generate the FAQ schema from the same accordion source that renders the page, so the text and the schema never drift. Remove the empty blocks now. Effort: one to two days of development.</p>
+<p>Talking point: "You've already written the answers. Around 290 FAQ answers are live, but only about 5 are in schema, so AI engines have to guess what they are."</p>
+
+<h3>2. Critical: one company, three entities</h3>
+<p>Yoast's company node is named "Noble Oak" with no links to other profiles. A second Organization, "Noble Oak Life Insurance", has no ID, a different address format and an old Twitter link. A third node is an insurance agency called "NobleOak Life Limited".</p>
+<p>The fix: a single company entity with one ID. Name NobleOak, legal name NobleOak Life Limited, ticker ASX NOL, ABN, founded 1877, with links to the ASX, LinkedIn, Wikidata, Canstar and Feefo. Reference it everywhere. Effort: half a day.</p>
+<p>Talking point: "AI engines build a picture of who a company is from its entity data. Right now NobleOak gives them three answers."</p>
+
+<h3>3. Critical: author trust on "your money or your life" content</h3>
+<p>5 of 15 sampled posts credit "iUwfzXpxin". That author's profile links to an internal Amazon hosting address, which leaks infrastructure and points crawlers at a non-canonical origin. Advice content has no reviewer and no credentials.</p>
+<p>The fix: reassign to real authors or "NobleOak Editorial", delete the bad link, add author pages with job titles and credentials, and add "Reviewed by" an underwriter or claims lead on product guides. Effort: one day.</p>
+<p>Talking point: "For a brand like this, author trust matters. Older articles are credited to a system username whose profile links to an internal hosting address. That's a fast, cheap fix."</p>
+
+<h3>4. High: llms.txt facts disagree</h3>
+<p>The claims statistic is described as "last financial year, as of March 2026" in one line and as FY24 in another. "Seven years running, 2019 to 2025" doesn't match the homepage's "Canstar Outstanding Value 2016 to 26", or the 2026 ANZIIF award on the awards page.</p>
+<p>The fix: one dated list of facts, owned by marketing, used for llms.txt, the About page and the company schema, reviewed quarterly. Effort: two hours.</p>
+<p>Talking point: "Your llms.txt is ahead of the market, but it gives the claims figure as FY24 in one line and 'last financial year' in another. AI engines repeat whatever we give them, so facts need one owner and a date."</p>
+
+<h3>5. High: products have no product schema</h3>
+<p>The life, TPD, trauma, income protection, SMSF and business expenses pages carry only basic page and company schema. Key quotable facts, such as cover up to 25 million dollars, TPD up to 5 million, trauma up to 2 million, and up to 70 per cent of income, live only in the text.</p>
+<p>The fix: add financial product schema for each product, with the provider, Australia as the area served, the cover limits, and links to the PDS and target market determination. Effort: one day.</p>
+
+<h3>6. High: self-serving review stars</h3>
+<p>An insurance agency entity claims a rating of 4.6 from 73 reviews on the home, life, TPD, trauma, awards and testimonials pages. Google doesn't show self-serving stars for organisations, and the count can go stale.</p>
+<p>The fix: show the Feefo rating as visible text fed from Feefo, and drop the rating from the schema unless it is live-synced. Effort: two hours.</p>
+
+<h3>7. High: old posts re-dated</h3>
+<p>Posts from 2016 to 2019 show modified dates of 14 October or 19 November 2026. Bulk re-dating without real changes can be discounted. Many of the 199 posts are off-topic, such as the solstice, druids and newborn essentials.</p>
+<p>The fix: only update the modified date on real edits. Audit the posts: update, merge into guides, or noindex.</p>
+
+<h3>8. Quick win: wrong locale</h3>
+<p>The site and its schema declare US English on an Australian-only insurer. Set WordPress to English, Australia. Effort: minutes.</p>
+
+<h3>9. Quick win: the FAQ hub is a list of links</h3>
+<p>Answer the top 15 to 20 questions on the hub, in 40 to 60 words each, each linking to its detailed FAQ, and mark them up. Effort: one day of content.</p>
+
+<h2>What's already good</h2>
+<p>llms.txt exists and is well structured, with a summary, key facts, priority pages, products and trust pages. Most Australian insurers don't have one. AI crawlers aren't blocked in robots.txt, and snippet limits are off. Yoast's schema graph is in place, with breadcrumbs on every page and Article schema on posts. Titles and descriptions were rewritten across core pages in mid-November and lead with concrete facts. And the deep FAQ content already exists. It just isn't marked up.</p>
+
+<h2>A 30, 60, 90 day plan for AI search</h2>
+<p>Days 1 to 30, baseline. Build a fixed set of about 50 prompts, such as "best direct life insurer Australia" and "is income protection tax deductible", and track them across ChatGPT, Perplexity, Gemini, Copilot and Google's AI Overviews. Set up a GA4 channel group for AI referrers. Ship the quick wins: Australian English, remove the empty FAQ blocks, fix the author leak, and reconcile the llms.txt facts. Measure citation share, AI referral sessions and quote starts.</p>
+<p>Days 31 to 60. One company entity, with ID, ticker, ABN and profile links. FAQ schema on all 14 FAQ pages, generated from the accordion source. Rebuild the FAQ hub as answered top questions. Measure clean Search Console enhancements and 100 per cent schema validation.</p>
+<p>Days 61 to 90. Product schema for the six products. Named, credentialed authors and reviewers on advice content. Prune or merge thin posts from 2016 to 2019. Push the Pulse Report data as quotable statistics. Measure citation share against the baseline, brand mentions in AI answers, and assisted conversions.</p>
+<p>Talking point: "I'd start by measuring where NobleOak is cited today, fix the cheap structural issues in the first month, and judge the work on citation share and quote starts, not on markup for its own sake."</p>
+
+<h2>A caveat to have ready</h2>
+<p>Google limited FAQ rich results to government and health sites in 2023. So the case for FAQ schema here is AI and answer engines, such as Bing Copilot, ChatGPT search and Perplexity, plus entity clarity, not stars in search results.</p>
+<p>I didn't check firewall rules for AI bots, JavaScript-rendered content, or NobleOak's current share of AI answers. Those would be the next steps.</p>
+</article>
+</main>
+</body>
+</html>
